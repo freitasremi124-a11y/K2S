@@ -291,9 +291,10 @@ label input:not([type=radio]),label textarea{display:block;width:100%;margin-top
 <main class="wrap">
  <div class="grid">
  <section id="s-dossiers" hidden>
-  <div class="dbh"><h2>Dossiers patients</h2><p class="hint">Enregistrés uniquement sur cet appareil, dans ce navigateur.</p></div>
-  <div class="dbbar"><input type="search" id="q" placeholder="Rechercher un patient par nom ou prénom…" aria-label="Rechercher un patient" autocomplete="off"><button type="button" id="new2" class="save">+ Nouveau dossier</button></div>
-  <div id="dbList" class="dbl"></div>
+  <h2 class="hft">Mes dossiers</h2>
+  <div class="hsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input type="search" id="q" placeholder="Rechercher un patient…" aria-label="Rechercher un patient" autocomplete="off"></div>
+  <button type="button" id="new2" class="save" hidden>+ Nouveau dossier</button>
+  <div id="dbList" class="hflist"></div>
   <div class="dbfoot"><button type="button" id="bak">Sauvegarder dans un fichier</button><button type="button" id="impb">Restaurer une sauvegarde…</button><input id="imp" type="file" accept=".json,application/json" hidden aria-label="Restaurer une sauvegarde"><span id="dbMsg" role="status"></span></div>
  </section>
  <form id="f" novalidate>
@@ -1607,6 +1608,73 @@ header .wrap,nav.steps .wrap,main.wrap{padding-left:max(20px,env(safe-area-inset
 .bar{margin-bottom:env(safe-area-inset-bottom)}
 #home{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 
+/* === tuiles articulation / motif : bulles vitrées === */
+.hjt{background:linear-gradient(155deg,rgba(190,210,255,.10),rgba(150,175,235,.025) 60%),rgba(12,20,42,.35)!important;border:1px solid rgba(255,255,255,.13)!important;-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.03),0 12px 30px -14px rgba(0,0,0,.65)!important;overflow:hidden;isolation:isolate}
+.hjt::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(130% 80% at 15% -10%,rgba(255,255,255,.13),transparent 55%);pointer-events:none;z-index:-1;transition:opacity .3s ease}
+.hjt::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(155deg,rgba(201,162,74,.26),rgba(201,162,74,.06) 65%);opacity:0;pointer-events:none;z-index:-1;transition:opacity .3s ease}
+.hjt b{color:#fff!important}
+.hjt small{color:rgba(255,255,255,.55)!important;transition:color .3s ease}
+.hjt svg{stroke:rgba(255,255,255,.45)!important;transition:stroke .3s ease,transform .3s cubic-bezier(.2,.7,.2,1)}
+.hjt:not(.on){opacity:.5}
+.hjt:not(.on) b{color:rgba(255,255,255,.75)!important}
+.hjt.on:hover,.hjt.on:active{transform:none}
+@media(hover:hover){.hjt.on:hover{border-color:rgba(201,162,74,.75)!important;box-shadow:inset 0 1px 0 rgba(255,232,180,.28),0 0 0 1px rgba(201,162,74,.22),0 16px 36px -14px rgba(201,162,74,.45)!important;transform:translateY(-3px)}
+.hjt.on:hover::after{opacity:1}.hjt.on:hover small{color:#e2c27a!important}.hjt.on:hover svg{stroke:#e2c27a!important;transform:translateX(3px)}}
+.hjt.on.sel,.hjt.on:active{border-color:rgba(201,162,74,.85)!important;box-shadow:inset 0 1px 0 rgba(255,232,180,.3),0 0 0 1px rgba(201,162,74,.3),0 16px 36px -14px rgba(201,162,74,.5)!important;transform:scale(.985)}
+.hjt.on.sel::after,.hjt.on:active::after{opacity:1}.hjt.on.sel small,.hjt.on:active small{color:#e2c27a!important}.hjt.on.sel svg,.hjt.on:active svg{stroke:#e2c27a!important}
+/* === transitions entre pages d'accueil === */
+.hm>*{transition:opacity .21s ease,transform .21s cubic-bezier(.4,0,.2,1),filter .21s ease}
+.hm.hleave>*{opacity:0!important;transform:translateY(-8px) scale(.99);filter:blur(2px)}
+.hm.hent .ht,.hm.hent .hback,.hm.hent [id^=hBack]{animation:hin .55s cubic-bezier(.2,.7,.2,1) both}
+@media(prefers-reduced-motion:reduce){.hm>*{transition:none}}
+
+/* === dossiers du bilan = style « Mes dossiers » === */
+#s-dossiers{max-width:620px;margin:0 auto;padding-top:8px}
+#s-dossiers h2.hft{font-size:34px!important;margin:0 0 16px}
+#s-dossiers .hfn{align-items:center}
+#s-dossiers .dbdel{margin-left:auto;padding:4px 10px!important;min-height:0!important;height:auto!important;border:1px solid transparent!important;border-radius:999px!important;background:none!important;box-shadow:none!important;color:#5b6680!important;font:500 12.5px/1.2 "Barlow",system-ui,sans-serif!important;letter-spacing:0;text-transform:none;cursor:pointer}
+#s-dossiers .dbdel:hover{color:#ff7e57!important;border-color:rgba(255,126,87,.35)!important}
+#s-dossiers .hrow{min-height:0!important;height:auto!important}
+#s-dossiers .dbfoot{margin-top:26px}
+
+/* === fluidité : accueil <-> bilan === */
+@keyframes hfIn{from{opacity:0}to{opacity:1}}
+@keyframes hfOut{from{opacity:1}to{opacity:0}}
+@keyframes bIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#home.hfin{animation:hfIn .32s ease both}
+#home.hfin .hm{animation:bIn .45s cubic-bezier(.2,.7,.2,1) both}
+#home.hfout{animation:hfOut .26s ease both;pointer-events:none}
+#home.hfout .hm{transition:transform .26s ease;transform:scale(.985)}
+body.bin header,body.bin nav.steps,body.bin main{animation:bIn .5s cubic-bezier(.2,.7,.2,1) both}
+body.bin nav.steps{animation-delay:.04s}body.bin main{animation-delay:.08s}
+/* détails, menus, blocs conditionnels */
+details>summary{transition:background-color .2s ease,color .2s ease}
+details[open]>:not(summary){animation:bIn .35s cubic-bezier(.2,.7,.2,1) both}
+[hidden]{display:none!important}
+.gblk:not([hidden]),#gMenGrp:not([hidden]),.gChirRow:not([hidden]){animation:bIn .35s cubic-bezier(.2,.7,.2,1) both}
+@media(prefers-reduced-motion:reduce){#home.hfin,#home.hfin .hm,#home.hfout,body.bin header,body.bin nav.steps,body.bin main,details[open]>:not(summary){animation:none!important}}
+
+/* halo des bulles : reflet blanc/bleuté au lieu du doré */
+.hjt.on,.hjt{background:linear-gradient(155deg,rgba(190,210,255,.10),rgba(150,175,235,.025) 60%),rgba(12,20,42,.35)!important}
+.hjt::after{background:linear-gradient(155deg,rgba(185,210,255,.20),rgba(140,170,240,.04) 65%)!important}
+@media(hover:hover){.hjt.on:hover{border-color:rgba(220,232,255,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 0 0 1px rgba(200,220,255,.14),0 16px 38px -14px rgba(110,150,255,.42)!important}
+.hjt.on:hover small{color:#fff!important}.hjt.on:hover svg{stroke:#fff!important}}
+.hjt.on.sel,.hjt.on:active{border-color:rgba(220,232,255,.65)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 1px rgba(200,220,255,.18),0 16px 38px -14px rgba(110,150,255,.5)!important}
+.hjt.on.sel small,.hjt.on:active small{color:#fff!important}.hjt.on.sel svg,.hjt.on:active svg{stroke:#fff!important}
+
+body.notab nav.steps{display:none!important}
+
+/* === praticiens : bulles vitrées comme les articulations === */
+#hPick .hpr,#hPick .hpr.last{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(155deg,rgba(190,210,255,.10),rgba(150,175,235,.025) 60%),rgba(12,20,42,.35)!important;border:1px solid rgba(255,255,255,.13)!important;-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.03),0 12px 30px -14px rgba(0,0,0,.65)!important;transform:none}
+#hPick .hpr::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(130% 90% at 12% -20%,rgba(255,255,255,.13),transparent 55%);pointer-events:none;z-index:-1}
+#hPick .hpr::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(155deg,rgba(185,210,255,.20),rgba(140,170,240,.04) 65%);opacity:0;pointer-events:none;z-index:-1;transition:opacity .3s ease}
+#hPick .hpr .hnm,#hPick .hpr .hnm b{color:#fff!important}
+#hPick .hpr .hchev{stroke:rgba(255,255,255,.45)!important;transition:stroke .3s ease,transform .3s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){#hPick .hpr:hover{border-color:rgba(220,232,255,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 0 0 1px rgba(200,220,255,.14),0 16px 38px -14px rgba(110,150,255,.42)!important;transform:translateY(-3px)}
+#hPick .hpr:hover::after{opacity:1}#hPick .hpr:hover .hchev{stroke:#fff!important;transform:translateX(3px)}}
+#hPick .hpr.sel,#hPick .hpr:active{border-color:rgba(220,232,255,.65)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 1px rgba(200,220,255,.18),0 16px 38px -14px rgba(110,150,255,.5)!important;transform:scale(.985)}
+#hPick .hpr.sel::after,#hPick .hpr:active::after{opacity:1}#hPick .hpr.sel .hchev{stroke:#fff!important}
+
 </style>
 
 <script>
@@ -1775,11 +1843,10 @@ function refreshList0(){
  for(const id of ids){const r=db[id],full=norm(r.nom+' '+r.prenom);if(qv.length&&!qv.every(w=>full.includes(w)))continue;
   const k=norm(r.nom)+'|'+norm(r.prenom);(G[k]=G[k]||[]).push(id)}
  const keys=Object.keys(G).sort((a,b)=>a.localeCompare(b,'fr'));
- if(!keys.length){dbList.innerHTML=`<div class="dbe">${ids.length?'Aucun patient ne correspond à « '+esc(q.value)+' ».':'Aucun dossier enregistré pour l\'instant.'}</div>`;return}
- dbList.innerHTML=keys.map(k=>{const L=G[k].sort((a,b)=>(db[b].bilan||'').localeCompare(db[a].bilan||'')),p=db[L[0]];
-  return `<div class="dbg"><div class="dbn"><h3>${esc(String(p.nom||'').toUpperCase())} ${esc(p.prenom||'')}</h3><span>${esc([p.age&&p.age+' ans',p.cote&&(modOf(p)==='cheville'?'cheville ':'genou ')+String(p.cote).toLowerCase(),L.length+' bilan'+(L.length>1?'s':'')].filter(Boolean).join(' · '))}</span><button type="button" class="dbdel" data-k="${esc(k)}" aria-label="Supprimer le dossier de ${esc(String(p.nom||'').toUpperCase()+' '+(p.prenom||''))}">Supprimer</button></div>`+
-  L.map(id=>{const r=db[id],dg=diag(r);
-   return `<button type="button" class="dbr" data-id="${esc(id)}"><span class="d">${esc(fdate(r.bilan))}</span><span class="x">${esc(dg||'—')}</span><span class="s">${esc(r._ag&&!/^—/.test(r._ag)?'ANKLE-GO '+r._ag:'ANKLE-GO —')}</span><span class="v ${r._statut==='valide'?'ok':r._statut?'mid':''}">${r._statut==='valide'?'Validé':r._statut?'Validé (incomplet)':'En cours'}</span><span class="o">Ouvrir ›</span></button>`}).join('')+'</div>'}).join('');
+ if(!keys.length){dbList.innerHTML=`<p class="hfe">${ids.length?'Aucun patient ne correspond à cette recherche.':'Aucun dossier enregistré pour l\'instant.'}</p>`;return}
+ dbList.innerHTML=keys.map(k=>{const L=G[k].sort((a,b)=>(db[b].bilan||'').localeCompare(db[a].bilan||'')),p=db[L[0]],nm=[String(p.nom||'').toUpperCase(),String(p.prenom||'')].filter(Boolean).join(' ')||'Sans nom';
+  return `<div class="hfp"><div class="hfn">${esc(nm)}${p.age?`<small>${esc(p.age)} ans</small>`:''}<button type="button" class="dbdel" data-k="${esc(k)}" aria-label="Supprimer le dossier de ${esc(nm)}">Supprimer</button></div>`+
+  L.map(id=>{const r=db[id];return `<button type="button" class="hrow dbr" data-id="${esc(id)}"><i class="${r._statut==='valide'?'v':r._statut?'m':''}"></i><b>Bilan du ${esc(fdate(r.bilan))}</b><span>${r._statut==='valide'?'Validé':r._statut?'Validé (incomplet)':'En cours'}</span></button>`}).join('')+'</div>'}).join('');
 }
 const say=(t,err)=>{msg.textContent=t;msg.style.color=err?'var(--acc)':'var(--ok)';clearTimeout(say.t);say.t=setTimeout(()=>msg.textContent='',4000)};
 
@@ -1889,17 +1956,28 @@ function renderHome(){
 }
 let lastTab='';addEventListener('hashchange',()=>{const h=HASH.slice(1);if(['patient','gcrit','gsaut','gquest','force','anklego','questionnaires','synthese'].includes(h))lastTab=h});
 const atHome=()=>['','#','#accueil','#articulation','#espace','#mesdossiers','#genou'].includes(HASH)||!curPrat;
-function syncHome(){const h=atHome(),mode=!curPrat?'pick':HASH==='#espace'?'space':HASH==='#articulation'?'joint':HASH==='#mesdossiers'?'files':HASH==='#genou'?'knee':'pick';
+const hmMode=()=>!curPrat?'pick':HASH==='#espace'?'space':HASH==='#articulation'?'joint':HASH==='#mesdossiers'?'files':HASH==='#genou'?'knee':'pick';
+let _hmMode=null,_hmT=0;
+function syncHome(){const h=atHome(),mode=hmMode(),hm=home.querySelector('.hm');
+ if(h&&!home.hidden&&_hmMode&&_hmMode!==mode&&!matchMedia('(prefers-reduced-motion: reduce)').matches){clearTimeout(_hmT);const _d=home.querySelector('.hjt.sel,.hpr.sel')?150:0;_hmT=setTimeout(()=>{hm.classList.add('hleave');_hmT=setTimeout(()=>{syncHome0();_hmMode=hmMode();hm.classList.remove('hleave','hent');void hm.offsetWidth;hm.classList.add('hent')},210)},_d);return}
+ clearTimeout(_hmT);hm.classList.remove('hleave');syncHome0();_hmMode=h?mode:null}
+function syncHome0(){const h=atHome(),mode=hmMode();try{home.querySelectorAll('.hjt.sel,.hpr.sel').forEach(x=>x.classList.remove('sel'))}catch(e){}
  if(h){const hm=home.querySelector('.hm');hm.classList.toggle('hpk',mode!=='space');hm.classList.toggle('hsp',mode==='space');hm.classList.toggle('hjm',mode==='joint');hm.classList.toggle('hkm',mode==='knee');hm.classList.toggle('hfm',mode==='files');try{if(mode==='files')renderFiles()}catch(err){console.warn(err)}try{renderHome()}catch(err){console.warn(err)}
   document.getElementById('hjName').textContent=curPrat;
   const M={pick:'hPick',joint:'hJoint',space:'hSpace',files:'hFiles',knee:'hKnee'};for(const k in M){const el=document.getElementById(M[k]),show=k===mode;if(el.hidden===show){el.hidden=!show;if(show){el.classList.remove('hin');void el.offsetWidth;el.classList.add('hin')}}}}
- home.hidden=!h;document.body.classList.toggle('athome',h);if(h)home.scrollTop=0;renderChip()}
+ const red=matchMedia('(prefers-reduced-motion: reduce)').matches;clearTimeout(syncHome0.t);
+ if(!h&&!home.hidden&&!red){home.classList.remove('hfin');home.classList.add('hfout');document.body.classList.remove('athome');document.body.classList.remove('bin');void document.body.offsetWidth;document.body.classList.add('bin');clearTimeout(syncHome0.b);syncHome0.b=setTimeout(()=>document.body.classList.remove('bin'),800);syncHome0.t=setTimeout(()=>{home.hidden=true;home.classList.remove('hfout')},260)}
+ else if(h&&home.hidden&&!red){home.classList.remove('hfout');home.hidden=false;home.classList.remove('hfin');void home.offsetWidth;home.classList.add('hfin');document.body.classList.add('athome')}
+ else{home.classList.remove('hfout');home.hidden=!h;document.body.classList.toggle('athome',h)}
+ if(h)home.scrollTop=0;renderChip()}
 document.querySelector('#hPick ul').addEventListener('click',e=>{const b=e.target.closest('.hpr');if(!b)return;curPrat=b.dataset.p;
  if(f.elements.praticien.value&&f.elements.praticien.value!==curPrat){cur=null;set({});advanced=false;advF=advA=advQ=false;summary();force()}
  try{refreshList()}catch(err){console.warn(err)}nav('articulation')});
 document.getElementById('hjSwitch').addEventListener('click',()=>{nav('accueil')});
 document.getElementById('hBack').addEventListener('click',()=>{nav(MODS[curMod].back)});
 document.getElementById('hBackA').addEventListener('click',()=>{nav('articulation')});
+document.querySelectorAll('.hjg,.hkg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.hjt.on');if(b)b.classList.add('sel')},true));
+document.querySelector('#hPick ul').addEventListener('click',e=>{const b=e.target.closest('.hpr');if(b)b.classList.add('sel')},true);
 document.querySelector('.hkg').addEventListener('click',e=>{const b=e.target.closest('.hjt');if(!b)return;if(b.classList.contains('on')){const m=b.dataset.m;if((f.elements.module.value||curMod)!==m){cur=null;set({});advanced=false;advF=advA=advQ=false;summary();force()}applyMod(m);try{refreshList()}catch(e){}nav('espace')}else{b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope')}});
 document.getElementById('hBackP').addEventListener('click',()=>{nav('accueil')});
 document.querySelector('.hjg').addEventListener('click',e=>{const b=e.target.closest('.hjt');if(!b)return;if(b.classList.contains('on')){if(b.dataset.j==='Genou'){nav('genou')}else{if((f.elements.module.value||curMod)!=='cheville'){cur=null;set({});advanced=false;advF=advA=advQ=false;summary();force()}applyMod('cheville');try{refreshList()}catch(e){}nav('espace')}}else{b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope')}});
