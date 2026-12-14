@@ -1720,6 +1720,18 @@ html{touch-action:pan-x pan-y}
  .ktbl:has(input[name=k_sh_s]) .khc{margin:-4px 0 24px!important}
 }
 
+/* barre d'état iPhone : rien ne passe dessous */
+nav.steps{top:env(safe-area-inset-top)!important}
+/* bulles d'info : texte qui revient à la ligne */
+.tip,.tip *{white-space:normal!important}
+.tip li{overflow-wrap:anywhere}
+
+/* barre d'état façon iOS : le contenu s'estompe et se floute en passant dessous */
+.sbfade{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top) + 10px);z-index:9000;pointer-events:none;background:linear-gradient(180deg,rgba(6,11,23,.92) 0%,rgba(6,11,23,.78) 55%,rgba(6,11,23,0) 100%);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}
+html:not(.touch) .sbfade{display:none}
+html.touch header{padding-top:calc(env(safe-area-inset-top) + 16px)!important}
+html.touch #home{padding-top:calc(env(safe-area-inset-top) + 6px)!important}
+
 </style>
 
 <script>
@@ -2438,6 +2450,7 @@ document.fonts&&document.fonts.ready.then(()=>moveTab(curTab||tabOf(),false));
 set({});summary();force();refreshList();load().then(()=>{try{for(const id in db){const r=db[id];if(r&&r.module&&r.module!=='cheville'&&!GPATH.some(([k])=>r['gp_'+k])&&Object.keys(r).some(k=>k.startsWith('meca_')&&r[k])){r.module='cheville';persist(id)}}}catch(e){}refreshList();try{if(atHome())renderHome()}catch(e){}});moveTab(tabOf(),false);
 }
 </script>
+<div class="sbfade" aria-hidden="true"></div>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 </body>
 </html>
