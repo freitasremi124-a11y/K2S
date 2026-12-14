@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#060b17"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="K2S"><meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#060b17"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="K2S"><meta name="format-detection" content="telephone=no">
 <title>K2S</title>
 <meta name="claude:search" content="Application K2S Second Souffle de suivi de la rééducation de la cheville : dossier patient, tests de force au dynamomètre, score ANKLE-GO, questionnaires FAAM et ALR-RSI, fiche de synthèse en PDF et base de dossiers locale avec recherche par nom. Design sportif bleu marine et or, navigation par étapes adaptée à la tablette.">
 
@@ -1694,6 +1694,32 @@ html.touch .bar{-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blu
 body.notab main .grid{margin-top:0!important;border-top-left-radius:0!important;border-top-right-radius:0!important;min-height:calc(100dvh - var(--hh,150px));box-sizing:border-box}
 body.notab main{margin-top:0!important;padding-top:0!important}
 
+/* === format appli : pas de débordement, pas de zoom === */
+html,body{max-width:100%;overflow-x:clip}
+html{touch-action:pan-x pan-y}
+#home{left:0!important;right:0!important;width:auto!important;max-width:100%!important;overflow-x:hidden}
+.sprog{display:none!important}
+.mback .hav,#mbAv{display:none!important}
+.mback{padding:0 14px!important;min-width:48px;justify-content:center}
+.more>div{left:auto!important;right:0!important;max-width:calc(100vw - 32px);min-width:0!important;width:max-content}
+@media(max-width:620px){.more>div{width:min(290px,calc(100vw - 32px))}}
+
+/* === hop tests : mise en page harmonieuse === */
+.ktbl:has(input[name=k_sh_s]) .ktr:not(.kth){margin-bottom:10px}
+.ktbl:has(input[name=k_sh_s]) .khc{margin:0 0 22px!important}
+.ktbl:has(input[name=k_sh_s])~.kObjH,.kObjH{margin-top:14px!important}
+.ktbl:has(input[name=k_sh_s]) .kl{white-space:nowrap}
+@media(max-width:620px){
+ .ktbl:has(input[name=k_sh_s]) .ktr{grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:8px}
+ .ktbl:has(input[name=k_sh_s]) .ktr.kth>span:first-child{display:none}
+ .ktbl:has(input[name=k_sh_s]) .ktr>.kl{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:15px!important}
+ .ktbl:has(input[name=k_sh_s]) .ktr>.kl small{display:inline;margin:0 0 0 auto;font-size:12px}
+ .ktbl:has(input[name=k_sh_s]) .ktr>.kl .info{order:2}
+ .ktbl:has(input[name=k_sh_s]) .ktr>.kl small{order:3}
+ .ktbl:has(input[name=k_sh_s]) .ktr:not(.kth){margin-bottom:16px}
+ .ktbl:has(input[name=k_sh_s]) .khc{margin:-4px 0 24px!important}
+}
+
 </style>
 
 <script>
@@ -2018,7 +2044,7 @@ function renderFiles(){
 document.getElementById('hq').addEventListener('input',renderFiles);
 document.getElementById('hFList').addEventListener('click',e=>{const b=e.target.closest('.hrow');if(!b)return;cur=b.dataset.id;set(db[cur]);resetAdv();summary();force();nav('patient');scrollTo(0,0)});
 document.getElementById('hList').addEventListener('click',e=>{const b=e.target.closest('.hrow');if(!b)return;cur=b.dataset.id;set(db[cur]);resetAdv();summary();force();nav('patient');scrollTo(0,0)});
-addEventListener('hashchange',syncHome);syncHome();setTimeout(()=>{try{home.querySelector('.hm').classList.add('ready')}catch(e){}},1600);
+addEventListener('hashchange',syncHome);syncHome();['gesturestart','gesturechange','gestureend'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));setTimeout(()=>{try{home.querySelector('.hm').classList.add('ready')}catch(e){}},1600);
 (function(){const sp=document.getElementById('splash'),src=sp.dataset.logo||document.querySelector('.brand img').src;sp.removeAttribute('data-logo');sp.querySelectorAll('.spk').forEach(i=>i.src=src);
  const red=matchMedia('(prefers-reduced-motion: reduce)').matches;let done=false,st=false,run=0,tm=[];
  const imgs=[...sp.querySelectorAll('.spk')],tails=[...sp.querySelectorAll('.sptail circle,.sptail2 circle')].map(c=>[c,+c.dataset.l]),tg=sp.querySelectorAll('.sptail,.sptail2'),rim=sp.querySelector('.sp-rim'),arc=sp.querySelector('.sparc'),head=sp.querySelector('.sphead'),svg=sp.querySelector('.spsvg');rim.style.setProperty('--ra','360deg');
