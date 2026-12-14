@@ -1675,6 +1675,25 @@ body.notab nav.steps{display:none!important}
 #hPick .hpr.sel,#hPick .hpr:active{border-color:rgba(220,232,255,.65)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 1px rgba(200,220,255,.18),0 16px 38px -14px rgba(110,150,255,.5)!important;transform:scale(.985)}
 #hPick .hpr.sel::after,#hPick .hpr:active::after{opacity:1}#hPick .hpr.sel .hchev{stroke:#fff!important}
 
+/* === performance mobile : accueil plus réactif === */
+.hjt,.hjt.on,#hPick .hpr,#hPick .hpr.last,.hbtn{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.hjt,.hjt.on,#hPick .hpr,#hPick .hpr.last{background:linear-gradient(155deg,rgba(190,210,255,.11),rgba(150,175,235,.03) 60%),#0b1329!important}
+.hm>*{transition:opacity .15s ease,transform .15s ease!important;filter:none!important}
+.hm.hleave>*{opacity:0!important;transform:translateY(-6px)!important;filter:none!important}
+.hpane.hin>*{animation-duration:.42s!important}
+.hpane.hin>:nth-child(2){animation-delay:.04s!important}
+.hpane.hin>:nth-child(3){animation-delay:.08s!important}
+.hm.hent .ht,.hm.hent .hback,.hm.hent [id^=hBack]{animation-duration:.4s!important}
+.hjt,.hpr{will-change:transform}
+html.touch .hjt,html.touch .hpr{transition:border-color .12s ease,box-shadow .12s ease,transform .1s ease!important}
+html.touch .hjt::after,html.touch #hPick .hpr::after{transition:opacity .1s ease!important}
+html.touch .bar{-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important}
+
+.hm.ready>*{animation:none;opacity:1;transform:none}
+
+body.notab main .grid{margin-top:0!important;border-top-left-radius:0!important;border-top-right-radius:0!important;min-height:calc(100dvh - var(--hh,150px));box-sizing:border-box}
+body.notab main{margin-top:0!important;padding-top:0!important}
+
 </style>
 
 <script>
@@ -1905,7 +1924,7 @@ function applyTab(t){
  ['patient','gcrit','gsaut','gquest','force','anklego','questionnaires','synthese'].forEach(k=>secEl(k).hidden=t!==k);
  if(t==='synthese')setTimeout(syn);
  document.querySelectorAll('nav.steps a').forEach(a=>a.classList.toggle('on',a.dataset.tab===t));
- document.body.classList.toggle('notab',t==='dossiers');
+ document.body.classList.toggle('notab',t==='dossiers');try{document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px')}catch(e){}
  document.body.classList.toggle('tab1',t==='patient');
 }
 function settleReveal(el){
@@ -1959,7 +1978,7 @@ const atHome=()=>['','#','#accueil','#articulation','#espace','#mesdossiers','#g
 const hmMode=()=>!curPrat?'pick':HASH==='#espace'?'space':HASH==='#articulation'?'joint':HASH==='#mesdossiers'?'files':HASH==='#genou'?'knee':'pick';
 let _hmMode=null,_hmT=0;
 function syncHome(){const h=atHome(),mode=hmMode(),hm=home.querySelector('.hm');
- if(h&&!home.hidden&&_hmMode&&_hmMode!==mode&&!matchMedia('(prefers-reduced-motion: reduce)').matches){clearTimeout(_hmT);const _d=home.querySelector('.hjt.sel,.hpr.sel')?150:0;_hmT=setTimeout(()=>{hm.classList.add('hleave');_hmT=setTimeout(()=>{syncHome0();_hmMode=hmMode();hm.classList.remove('hleave','hent');void hm.offsetWidth;hm.classList.add('hent')},210)},_d);return}
+ if(h&&!home.hidden&&_hmMode&&_hmMode!==mode&&!matchMedia('(prefers-reduced-motion: reduce)').matches){clearTimeout(_hmT);const _d=home.querySelector('.hjt.sel,.hpr.sel')?70:0;_hmT=setTimeout(()=>{hm.classList.add('hleave');_hmT=setTimeout(()=>{hm.classList.add('ready');syncHome0();_hmMode=hmMode();hm.classList.remove('hleave','hent');void hm.offsetWidth;hm.classList.add('hent')},150)},_d);return}
  clearTimeout(_hmT);hm.classList.remove('hleave');syncHome0();_hmMode=h?mode:null}
 function syncHome0(){const h=atHome(),mode=hmMode();try{home.querySelectorAll('.hjt.sel,.hpr.sel').forEach(x=>x.classList.remove('sel'))}catch(e){}
  if(h){const hm=home.querySelector('.hm');hm.classList.toggle('hpk',mode!=='space');hm.classList.toggle('hsp',mode==='space');hm.classList.toggle('hjm',mode==='joint');hm.classList.toggle('hkm',mode==='knee');hm.classList.toggle('hfm',mode==='files');try{if(mode==='files')renderFiles()}catch(err){console.warn(err)}try{renderHome()}catch(err){console.warn(err)}
@@ -1999,7 +2018,7 @@ function renderFiles(){
 document.getElementById('hq').addEventListener('input',renderFiles);
 document.getElementById('hFList').addEventListener('click',e=>{const b=e.target.closest('.hrow');if(!b)return;cur=b.dataset.id;set(db[cur]);resetAdv();summary();force();nav('patient');scrollTo(0,0)});
 document.getElementById('hList').addEventListener('click',e=>{const b=e.target.closest('.hrow');if(!b)return;cur=b.dataset.id;set(db[cur]);resetAdv();summary();force();nav('patient');scrollTo(0,0)});
-addEventListener('hashchange',syncHome);syncHome();
+addEventListener('hashchange',syncHome);syncHome();setTimeout(()=>{try{home.querySelector('.hm').classList.add('ready')}catch(e){}},1600);
 (function(){const sp=document.getElementById('splash'),src=sp.dataset.logo||document.querySelector('.brand img').src;sp.removeAttribute('data-logo');sp.querySelectorAll('.spk').forEach(i=>i.src=src);
  const red=matchMedia('(prefers-reduced-motion: reduce)').matches;let done=false,st=false,run=0,tm=[];
  const imgs=[...sp.querySelectorAll('.spk')],tails=[...sp.querySelectorAll('.sptail circle,.sptail2 circle')].map(c=>[c,+c.dataset.l]),tg=sp.querySelectorAll('.sptail,.sptail2'),rim=sp.querySelector('.sp-rim'),arc=sp.querySelector('.sparc'),head=sp.querySelector('.sphead'),svg=sp.querySelector('.spsvg');rim.style.setProperty('--ra','360deg');
